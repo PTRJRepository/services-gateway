@@ -421,7 +421,7 @@ export default function Home() {
             <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">{t.csrGallery.desc}</p>
           </div>
 
-          <motion.div variants={childVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <motion.div variants={childVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
             {galleryImages.map((img, idx) => (
               <div
                 key={idx}
@@ -443,6 +443,41 @@ export default function Home() {
               </div>
             ))}
           </motion.div>
+          <motion.div variants={childVariants} className="space-y-8">
+            <h3 className="text-2xl font-bold text-gray-900 border-l-4 border-palm-green pl-4">Dokumentasi & Berita CSR</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              {((t.news.items as any[]) || []).map((news, idx) => (
+                <a
+                  key={idx}
+                  href={news.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all border border-gray-100 h-full"
+                >
+                  <div className="relative w-full sm:w-2/5 aspect-video sm:aspect-auto sm:h-auto overflow-hidden">
+                    <Image
+                      src={news.image}
+                      alt={news.title}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      unoptimized={news.image.startsWith('http')}
+                    />
+                  </div>
+                  <div className="w-full sm:w-3/5 p-6 flex flex-col justify-center">
+                    <h4 className="text-lg font-bold text-gray-900 group-hover:text-palm-green transition-colors mb-2 line-clamp-2">
+                      {news.title}
+                    </h4>
+                    <p className="text-sm text-gray-600 line-clamp-3 mb-4">
+                      {news.summary}
+                    </p>
+                    <span className="text-sm font-semibold text-palm-green flex items-center mt-auto">
+                      {t.news.readMore} <ArrowRight className="h-4 w-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </motion.div>
         </motion.div>
       </section>
 
@@ -463,49 +498,46 @@ export default function Home() {
           <div className="grid lg:grid-cols-3 gap-8 mb-12">
             {/* News Articles */}
             <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
-              {[
-                {
-                  title: "Penyaluran Bansos Sembako Ramadhan",
-                  source: "Website Resmi Desa Air Batu Buding",
-                  link: "https://www.airbatubuding.desa.id/berita/read/penyaluran-bansos-sembako-oleh-pt-rebinmas-jaya-kepada-masyarakat-desa-air-batu-buding-1902052002/0"
-                },
-                {
-                  title: "Bantuan Sembako ke 7 Desa Area Perkebunan",
-                  source: "Portal Berita KejarFakta (Babel)",
-                  link: "https://babel2.kejarfakta.co/news/54802/pt-rebinmas-jaya-salurkan-bantuan-sembako-ke-7-desa-di-bulan-ramadhan"
-                },
-                {
-                  title: "Penyerahan Dana CSR untuk 7 Desa di Belitung dan Belitung Timur",
-                  source: "Media Jejak Kasus",
-                  link: "https://www.jejakkasus.co.id/pt-rebinmas-jaya-berikan-csr-untuk-7-desa-di-belitung-dan-belitung-timur/"
-                },
-                {
-                  title: "Bantuan Beasiswa dan Sembako",
-                  source: "Arsip Setda Kabupaten Belitung",
-                  link: "https://setda.belitung.go.id/desa-aik-batu-buding-terima-bantuan-csr-pt-rebinmas-jaya/"
-                }
-              ].map((news, idx) => (
+              {((t.news.items as any[]) || []).map((news, idx) => (
                 <motion.a
                   key={idx}
                   href={news.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   variants={childVariants}
-                  className="block group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-gray-100 hover:border-palm-green/30"
+                  className="flex flex-col group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 hover:border-palm-green/30 h-full"
                 >
-                  <div className="flex justify-between items-start mb-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                      {t.news.latestNews}
-                    </span>
-                    <ExternalLink className="h-4 w-4 text-gray-400 group-hover:text-palm-green transition-colors" />
+                  {/* Thumbnail */}
+                  <div className="relative w-full h-48 overflow-hidden bg-gray-100 flex-shrink-0">
+                    <Image
+                      src={news.image}
+                      alt={news.title}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      unoptimized={news.image.startsWith('http')}
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-white/90 text-palm-green backdrop-blur-sm shadow-sm">
+                        {t.news.latestNews}
+                      </span>
+                    </div>
                   </div>
-                  <h4 className="text-lg font-bold text-gray-900 group-hover:text-palm-green transition-colors mb-2 line-clamp-2">
-                    {news.title}
-                  </h4>
-                  <p className="text-sm text-gray-500 mb-4">{t.news.source}: {news.source}</p>
-                  <span className="text-sm font-medium text-palm-green flex items-center opacity-0 group-hover:opacity-100 transition-opacity -translate-x-2 group-hover:translate-x-0">
-                    {t.news.readMore} <ArrowRight className="h-4 w-4 ml-1" />
-                  </span>
+
+                  {/* Content */}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <div className="flex justify-between items-start mb-2">
+                      <h4 className="text-lg font-bold text-gray-900 group-hover:text-palm-green transition-colors line-clamp-2">
+                        {news.title}
+                      </h4>
+                      <ExternalLink className="h-4 w-4 text-gray-400 flex-shrink-0 mt-1 ml-2 group-hover:text-palm-green transition-colors" />
+                    </div>
+                    <p className="text-sm text-gray-600 line-clamp-3 mb-4 flex-grow">
+                      {news.summary}
+                    </p>
+                    <span className="text-sm font-medium text-palm-green flex items-center mt-auto">
+                      {t.news.readMore} <ArrowRight className="h-4 w-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
                 </motion.a>
               ))}
             </div>

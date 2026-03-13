@@ -71,6 +71,7 @@ Sekarang mari saya jelaskan metode forwarding request dari client ke service bac
       - Sistem upah: /upah → http://localhost:5175 (development) atau http://10.0.0.110:5175 (production)
       - Sistem absensi: /absen → http://localhost:5176
       - Sistem monitoring beras: /monitoring-beras → http://localhost:5177
+      - Google Drive Gateway: /file → http://localhost:5178
 
    4. Fitur Dinamis:
       - Konfigurasi dapat diubah tanpa restart server karena file dikawasi perubahan dengan fs.watchFile
